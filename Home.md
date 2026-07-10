@@ -27,8 +27,11 @@ Claude Code runs as the non-root `node` user with:
 
 ## Quick start
 
-**VS Code dev container:** install the *Dev Containers* extension + Docker, open
-the repo, run *Dev Containers: Rebuild Container*, then `claude` in a terminal.
+**VS Code dev container:** install the *Dev Containers* extension + a container
+engine (Docker or Podman), open the repo, run *Dev Containers: Rebuild Container*,
+then `claude` in a terminal. To use **Podman**, set
+`"dev.containers.dockerPath": "podman"` in VS Code settings (no repo change). In
+this path the firewall is programmed via `postStartCommand`.
 
 **podman / docker:**
 
