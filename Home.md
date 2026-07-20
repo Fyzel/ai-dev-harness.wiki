@@ -58,6 +58,11 @@ docker run --rm -it \
   ghcr.io/fyzel/ai-dev-harness:latest
 ```
 
+`$PWD:/workspace` bind-mounts your current host directory — the repo you want
+Claude Code to work on — to `/workspace` inside the container. Run this from
+that repo's root (`cd` there first); nothing mounted at `/workspace` means no
+code to work on.
+
 The entrypoint programs the firewall, then drops you into bash as `node`. The
 `claude-code-config` and `gh-config` volumes persist your Claude Code and `gh`
 logins across runs. To skip the firewall (debugging), add
