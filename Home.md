@@ -15,7 +15,7 @@ For the canonical, always-current docs see the repo:
 Claude Code runs as the non-root `node` user with:
 
 - **Default-deny egress firewall** — only an allowlist (GitHub, npm, Anthropic
-  APIs, VS Code, Debian mirrors, the Claude Code updater) is reachable; IPv6 is
+  APIs, VS Code, Ubuntu mirrors, the Claude Code updater) is reachable; IPv6 is
   locked down; telemetry endpoints are deliberately excluded.
 - **Telemetry off at the source** — `DISABLE_*` env vars enforced at highest
   precedence via `managed-settings.json`, so they can't be re-enabled from inside.
