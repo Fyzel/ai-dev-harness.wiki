@@ -15,8 +15,13 @@ For the canonical, always-current docs see the repo:
 Claude Code runs as the non-root `node` user with:
 
 - **Default-deny egress firewall** — only an allowlist (GitHub, npm, Anthropic
-  APIs, VS Code, Ubuntu mirrors, the Claude Code updater) is reachable; IPv6 is
-  locked down; telemetry endpoints are deliberately excluded.
+  APIs, VS Code, Ubuntu mirrors, the Claude Code updater, PyPI, MDN, npm docs,
+  raw GitHub content) is reachable; IPv6 is locked down; telemetry endpoints
+  are deliberately excluded.
+- **Manual egress overrides** — set `FIREWALL_EXTRA_RULES` (via `--env-file`)
+  to reach hosts specific to your own setup (e.g. a LAN Ollama instance)
+  without editing the image; every entry requires an explicit protocol and
+  port, no wildcards.
 - **Telemetry off at the source** — `DISABLE_*` env vars enforced at highest
   precedence via `managed-settings.json`, so they can't be re-enabled from inside.
 - **Persistent authentication** — `~/.claude` (`CLAUDE_CONFIG_DIR`) and
